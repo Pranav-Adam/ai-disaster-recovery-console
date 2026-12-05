@@ -209,6 +209,84 @@ Perform the following operations in the dashboard. Use synthetic records only; R
 
 The five records created after the last backup are lost because they were not included in the snapshot. The dashboard reports the actual recovery time and missing record IDs. The measured time is a local simulation result, not a production recovery guarantee.
 
+## Project Output and Screenshot Explanation
+
+The following screenshots show actual results captured from the local disaster recovery prototype using synthetic records. They demonstrate two recovery scenarios: partial recovery when records are missing from the latest backup, and complete recovery when all records have been backed up.
+
+### Screenshot 1 — Partial Recovery with Data Loss
+
+![Partial recovery showing 10 restored records and 5 lost records](screenshots/01.PNG)
+
+In this scenario, 10 records are backed up before 5 additional records are generated. A simulated primary storage failure deletes the primary records. The Restore operation recovers the 10 records available in the latest backup snapshot, but the 5 newer records are not recoverable because they were not backed up.
+
+| Observed parameter | Result |
+| --- | --- |
+| Primary storage state after restore | HEALTHY |
+| Primary records after restore | 10 |
+| Backup records | 10 |
+| Records restored | 10 |
+| Actual data loss | 5 records |
+| Measured recovery time | 0.0651 seconds (65.1 ms) |
+| Recovery percentage (calculated) | 66.67% |
+| Data loss percentage (calculated) | 33.33% |
+
+The Last Recovery Report also lists the five missing record IDs. This demonstrates that backup timing determines how much data can be recovered. The HEALTHY state means the primary storage is operational again; it does not mean that previously lost records have been recovered.
+
+### Screenshot 2 — Simulated Primary Storage Failure
+
+![Simulated primary storage failure with zero primary records and 15 backup records](screenshots/02.PNG)
+
+In the second scenario, the latest backup contains all 15 records. Clicking **Simulate Primary Failure** deletes the objects in the `primary-records` bucket and changes the primary storage state to FAILED. The `backup-records` bucket remains unaffected, retaining all 15 backed-up records.
+
+| Observed parameter | Result |
+| --- | --- |
+| Primary storage state | FAILED |
+| Primary records | 0 |
+| Backup records | 15 |
+| Primary read/write operations | Blocked (HTTP 503) |
+| Recovery action | Click Restore |
+
+The failure notification confirms that the primary objects were deleted. The Last Recovery Report still displays 10 restored records, 5 lost records and 0.0651 seconds from the **previous** recovery shown in Screenshot 1. These values are not the recovery results of the current failure; the new recovery report is generated after clicking Restore.
+
+This demonstrates that the backup remains available even when primary storage is unavailable. The failure is intentionally simulated by the application, rather than caused by an actual AWS outage.
+
+### Screenshot 3 — Complete Recovery with Zero Data Loss
+
+![Complete recovery showing 15 restored records and zero data loss](screenshots/03.PNG)
+
+After the failure shown in Screenshot 2, clicking **Restore** retrieves the 15 records from the latest backup snapshot and recreates them in the primary bucket. The success notification confirms the restore, and both the primary and backup record tables contain 15 records.
+
+| Observed parameter | Result |
+| --- | --- |
+| Primary records after restore | 15 |
+| Backup records | 15 |
+| Records restored | 15 |
+| Actual data loss | 0 records |
+| Measured recovery time | 0.09 seconds (90 ms) |
+| Recovery percentage (calculated) | 100% |
+| Data loss percentage (calculated) | 0% |
+
+This demonstrates successful recovery without data loss when the latest backup contains every record that existed before the failure. The latest snapshot identifier matches the backup shown in Screenshot 2.
+
+### Recovery Scenarios — Results Comparison
+
+| Parameter | Scenario 1: Partial recovery | Scenario 2: Complete recovery |
+| --- | --- | --- |
+| Records before failure | 15 | 15 |
+| Records in latest backup | 10 | 15 |
+| Records restored | 10 | 15 |
+| Records lost | 5 | 0 |
+| Recovery percentage | 66.67% | 100% |
+| Data loss percentage | 33.33% | 0% |
+| Measured recovery time | 0.0651 s | 0.09 s |
+| Supporting screenshots | 01.PNG | 02.PNG and 03.PNG |
+
+### Conclusion
+
+The prototype successfully demonstrates backup, simulated primary storage failure and recovery using Floci's local S3 emulation. The results show that records created after the last backup can be lost, whereas a complete and up-to-date backup enables zero-data-loss recovery in this simulation. More frequent backups can reduce potential data loss.
+
+The measured restore durations are local experimental results, not guaranteed production Recovery Time Objectives (RTOs). RTO is the maximum acceptable recovery duration; RPO is the maximum acceptable data loss expressed in time. The record-loss counts shown here are observed data-loss outcomes, not time-based RPO measurements. Actual recovery times may vary across runs and computers.
+
 ## Step 7: Run Automated Tests (Optional — Terminal 3)
 
 Keep Floci and the backend running. Open a third terminal at the project root and execute:
