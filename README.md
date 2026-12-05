@@ -287,6 +287,94 @@ The prototype successfully demonstrates backup, simulated primary storage failur
 
 The measured restore durations are local experimental results, not guaranteed production Recovery Time Objectives (RTOs). RTO is the maximum acceptable recovery duration; RPO is the maximum acceptable data loss expressed in time. The record-loss counts shown here are observed data-loss outcomes, not time-based RPO measurements. Actual recovery times may vary across runs and computers.
 
+## Floci S3 Storage Verification
+
+The following four screenshots provide additional evidence of the local cloud infrastructure and the S3 storage used by the application. They were captured in a separate local verification run; object IDs, timestamps and counts need not match the earlier recovery demonstration screenshots.
+
+### Screenshot 4 — Floci Docker Container Running
+
+![Healthy Floci Docker container running on port 4566](screenshots/04.PNG)
+
+The PowerShell output of `docker ps` confirms that the `floci-s3-emulator` container is running and healthy. The container uses the `floci/floci:latest` image and maps host port `4566` to container port `4566`. This is the local S3-compatible endpoint used by the FastAPI backend.
+
+| Observed parameter | Result |
+| --- | --- |
+| Container name | `floci-s3-emulator` |
+| Docker image | `floci/floci:latest` |
+| Container status | Up (healthy) |
+| Published port | `4566` |
+| Local backend endpoint | `http://localhost:4566` |
+
+This verifies that the local emulator is running without requiring a real AWS account.
+
+### Screenshot 5 — Primary and Backup S3 Buckets in Floci
+
+![Floci Storage Cloud Explorer displaying both S3 buckets](screenshots/05.PNG)
+
+The Floci Cloud Explorer Storage page shows two AWS-emulated S3 bucket resources. The green Connected indicator confirms that the web console is connected to the emulator at `http://host.docker.internal:4566`. Both buckets are in the emulated `us-east-1` region.
+
+| Bucket | Purpose |
+| --- | --- |
+| `primary-records` | Stores the application's original synthetic records |
+| `backup-records` | Stores separate backup snapshots for recovery |
+
+This demonstrates the separation of primary and backup storage required by the disaster recovery prototype.
+
+### Screenshot 6 — Primary S3 Bucket JSON Objects
+
+![Ten JSON record objects in the primary-records bucket](screenshots/06.PNG)
+
+The `primary-records` bucket is open at the `records/` prefix. The object browser reports **0 folders and 10 objects**. Each visible object is a JSON file with a unique record ID, size and last-modified timestamp.
+
+| Observed parameter | Result |
+| --- | --- |
+| Bucket | `primary-records` |
+| Object prefix | `records/` |
+| Object count | 10 |
+| File format | JSON |
+| Example object | `REC-2092FFCB.json` |
+| Storage service | Emulated S3 |
+
+This provides direct evidence that generated records exist as objects in local S3-compatible storage, rather than only appearing in the frontend dashboard.
+
+### Screenshot 7 — Timestamped Backup Snapshots
+
+![Two timestamped snapshot folders in the backup-records bucket](screenshots/07.PNG)
+
+The `backup-records` bucket is open at the `snapshots/` prefix. Floci displays two timestamped snapshot folders:
+
+- `20261205T062823316878Z`
+- `20261205T062839726868Z`
+
+| Observed parameter | Result |
+| --- | --- |
+| Bucket | `backup-records` |
+| Snapshot prefix | `snapshots/` |
+| Snapshot folders | 2 |
+| Objects directly at the displayed prefix | 0 |
+| Latest visible snapshot | `20261205T062839726868Z` |
+| S3 bucket versioning | Disabled |
+
+The `2 folders, 0 objects` indicator applies to the displayed prefix only. The screenshot confirms that two distinct timestamped snapshot prefixes exist; it does not show the contents or record counts inside each snapshot. Application-level snapshots are separate from S3's built-in bucket versioning. Together with the successful recovery reports in Screenshots 1 and 3, this evidence supports the backup and restore demonstration.
+
+### How to Reproduce the Floci S3 Screenshots (Optional)
+
+Keep the Floci emulator and application running. In PowerShell, verify the container:
+
+```powershell
+docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+```
+
+For the web console, run the following command once to create the separate UI container (this is the configuration used for the screenshots):
+
+```powershell
+docker run -d --name floci-ui -p 127.0.0.1:4500:4500 -e FLOCI_ENDPOINT=http://host.docker.internal:4566 floci/floci-ui
+```
+
+If the UI container already exists but is stopped, run `docker start floci-ui` instead.
+
+Open <http://localhost:4500/cloud-explorer/aws/storage> in your browser. Confirm the Connected indicator, then inspect `primary-records` > `records/` and `backup-records` > `snapshots/`. Generate synthetic records and take a backup through the project dashboard if these prefixes are not yet populated. The web console is optional and is not required for running the application.
+
 ## Step 7: Run Automated Tests (Optional — Terminal 3)
 
 Keep Floci and the backend running. Open a third terminal at the project root and execute:
@@ -330,6 +418,8 @@ Expected result: all four tests pass. The tests generate or overwrite `test_resu
 docker compose down
 ```
 
+If the optional Floci UI is running, stop it separately with `docker stop floci-ui`.
+
 The Compose file does not define a persistent volume. Do not rely on retaining demo data after removing the container. Backend failure tracking is also held in memory; keep the backend running throughout a failure/restore demonstration.
 
 ## Running Again Later
@@ -345,6 +435,7 @@ After the first successful installation, open Docker Desktop, start Floci again 
 | Backend status | http://127.0.0.1:8000/status |
 | S3 API audit logs | http://127.0.0.1:8000/logs |
 | Floci S3 endpoint | http://localhost:4566 |
+| Optional Floci Storage web console | http://localhost:4500/cloud-explorer/aws/storage |
 
 ---
 
