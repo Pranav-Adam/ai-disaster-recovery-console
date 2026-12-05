@@ -1,0 +1,5 @@
+test_name,expected,actual,pass_fail
+Scenario 1: Normal backup and restore from healthy state,"10 records restored, 0 records lost, state HEALTHY","restored=10, lost=0, primary_count=10, recovery_time=0.1082s, state=HEALTHY",PASS
+Scenario 2: Failure simulation and restore with partial data loss,"10 records in primary after restore, records_lost=5 with exact IDs, recovery_time_seconds reported","primary_count=10, restored=10, lost_count=5, lost_ids=['REC-D398FFBF', 'REC-EB4AB9F6', 'REC-E0CC52FF', 'REC-B3EEE429', 'REC-B790856C'], recovery_time=0.0506s, aws_calls=67",PASS
+Scenario 3: Block record creation while primary is FAILED,HTTP 503 with clear error message,"generate_status=503, list_status=503, detail=Primary storage is FAILED. Cannot generate records until restored.",PASS
+Scenario 4: Restore when no backup exists,"HTTP 400 clear error message, backend remains responsive and HEALTHY","status_code=400, detail=No backup snapshot exists in backup-records. Take a backup before restoring., state=HEALTHY",PASS

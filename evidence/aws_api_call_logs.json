@@ -1,0 +1,341 @@
+{
+  "count": 56,
+  "logs": [
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-BEBDA557.json",
+      "timestamp": "2026-12-04T09:43:59.298969+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-209F8FBA.json",
+      "timestamp": "2026-12-04T09:43:59.305212+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-54B0D336.json",
+      "timestamp": "2026-12-04T09:43:59.310139+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-C7E7DEFC.json",
+      "timestamp": "2026-12-04T09:43:59.317397+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-ABEF7C69.json",
+      "timestamp": "2026-12-04T09:43:59.322232+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-6A5D62D2.json",
+      "timestamp": "2026-12-04T09:43:59.322232+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-AD2AFAE1.json",
+      "timestamp": "2026-12-04T09:43:59.334766+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-897FBB6A.json",
+      "timestamp": "2026-12-04T09:43:59.338465+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-C37CE2CB.json",
+      "timestamp": "2026-12-04T09:43:59.344258+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-BF5250EC.json",
+      "timestamp": "2026-12-04T09:43:59.349744+00:00"
+    },
+    {
+      "operation": "ListObjectsV2",
+      "bucket": "primary-records",
+      "key": "records/",
+      "timestamp": "2026-12-04T09:43:59.361111+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "backup-records",
+      "key": "primary-records/records/REC-209F8FBA.json -> snapshots/20261204T094359361111Z/records/REC-209F8FBA.json",
+      "timestamp": "2026-12-04T09:43:59.367999+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "backup-records",
+      "key": "primary-records/records/REC-54B0D336.json -> snapshots/20261204T094359361111Z/records/REC-54B0D336.json",
+      "timestamp": "2026-12-04T09:43:59.367999+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "backup-records",
+      "key": "primary-records/records/REC-6A5D62D2.json -> snapshots/20261204T094359361111Z/records/REC-6A5D62D2.json",
+      "timestamp": "2026-12-04T09:43:59.376196+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "backup-records",
+      "key": "primary-records/records/REC-897FBB6A.json -> snapshots/20261204T094359361111Z/records/REC-897FBB6A.json",
+      "timestamp": "2026-12-04T09:43:59.380239+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "backup-records",
+      "key": "primary-records/records/REC-ABEF7C69.json -> snapshots/20261204T094359361111Z/records/REC-ABEF7C69.json",
+      "timestamp": "2026-12-04T09:43:59.383955+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "backup-records",
+      "key": "primary-records/records/REC-AD2AFAE1.json -> snapshots/20261204T094359361111Z/records/REC-AD2AFAE1.json",
+      "timestamp": "2026-12-04T09:43:59.387192+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "backup-records",
+      "key": "primary-records/records/REC-BEBDA557.json -> snapshots/20261204T094359361111Z/records/REC-BEBDA557.json",
+      "timestamp": "2026-12-04T09:43:59.387192+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "backup-records",
+      "key": "primary-records/records/REC-BF5250EC.json -> snapshots/20261204T094359361111Z/records/REC-BF5250EC.json",
+      "timestamp": "2026-12-04T09:43:59.387192+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "backup-records",
+      "key": "primary-records/records/REC-C37CE2CB.json -> snapshots/20261204T094359361111Z/records/REC-C37CE2CB.json",
+      "timestamp": "2026-12-04T09:43:59.401538+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "backup-records",
+      "key": "primary-records/records/REC-C7E7DEFC.json -> snapshots/20261204T094359361111Z/records/REC-C7E7DEFC.json",
+      "timestamp": "2026-12-04T09:43:59.407730+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "backup-records",
+      "key": "snapshots/20261204T094359361111Z/manifest.json",
+      "timestamp": "2026-12-04T09:43:59.411730+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-799A4A7A.json",
+      "timestamp": "2026-12-04T09:43:59.422621+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-3F2E845B.json",
+      "timestamp": "2026-12-04T09:43:59.428947+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-ABC72FCA.json",
+      "timestamp": "2026-12-04T09:43:59.431997+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-5EA6899C.json",
+      "timestamp": "2026-12-04T09:43:59.439741+00:00"
+    },
+    {
+      "operation": "PutObject",
+      "bucket": "primary-records",
+      "key": "records/REC-FAC9C926.json",
+      "timestamp": "2026-12-04T09:43:59.444865+00:00"
+    },
+    {
+      "operation": "ListObjectsV2",
+      "bucket": "primary-records",
+      "key": "records/",
+      "timestamp": "2026-12-04T09:43:59.459473+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-209F8FBA.json",
+      "timestamp": "2026-12-04T09:43:59.465864+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-3F2E845B.json",
+      "timestamp": "2026-12-04T09:43:59.466918+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-54B0D336.json",
+      "timestamp": "2026-12-04T09:43:59.466918+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-5EA6899C.json",
+      "timestamp": "2026-12-04T09:43:59.476782+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-6A5D62D2.json",
+      "timestamp": "2026-12-04T09:43:59.476782+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-799A4A7A.json",
+      "timestamp": "2026-12-04T09:43:59.476782+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-897FBB6A.json",
+      "timestamp": "2026-12-04T09:43:59.476782+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-ABC72FCA.json",
+      "timestamp": "2026-12-04T09:43:59.491447+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-ABEF7C69.json",
+      "timestamp": "2026-12-04T09:43:59.494465+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-AD2AFAE1.json",
+      "timestamp": "2026-12-04T09:43:59.497472+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-BEBDA557.json",
+      "timestamp": "2026-12-04T09:43:59.497472+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-BF5250EC.json",
+      "timestamp": "2026-12-04T09:43:59.509144+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-C37CE2CB.json",
+      "timestamp": "2026-12-04T09:43:59.513122+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-C7E7DEFC.json",
+      "timestamp": "2026-12-04T09:43:59.513122+00:00"
+    },
+    {
+      "operation": "DeleteObject",
+      "bucket": "primary-records",
+      "key": "records/REC-FAC9C926.json",
+      "timestamp": "2026-12-04T09:43:59.524177+00:00"
+    },
+    {
+      "operation": "ListObjectsV2",
+      "bucket": "backup-records",
+      "key": "snapshots/",
+      "timestamp": "2026-12-04T09:43:59.540391+00:00"
+    },
+    {
+      "operation": "GetObject",
+      "bucket": "backup-records",
+      "key": "snapshots/20261204T094359361111Z/manifest.json",
+      "timestamp": "2026-12-04T09:43:59.547806+00:00"
+    },
+    {
+      "operation": "ListObjectsV2",
+      "bucket": "primary-records",
+      "key": "records/",
+      "timestamp": "2026-12-04T09:43:59.553712+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "primary-records",
+      "key": "backup-records/snapshots/20261204T094359361111Z/records/REC-209F8FBA.json -> records/REC-209F8FBA.json",
+      "timestamp": "2026-12-04T09:43:59.556478+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "primary-records",
+      "key": "backup-records/snapshots/20261204T094359361111Z/records/REC-54B0D336.json -> records/REC-54B0D336.json",
+      "timestamp": "2026-12-04T09:43:59.560875+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "primary-records",
+      "key": "backup-records/snapshots/20261204T094359361111Z/records/REC-6A5D62D2.json -> records/REC-6A5D62D2.json",
+      "timestamp": "2026-12-04T09:43:59.570312+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "primary-records",
+      "key": "backup-records/snapshots/20261204T094359361111Z/records/REC-897FBB6A.json -> records/REC-897FBB6A.json",
+      "timestamp": "2026-12-04T09:43:59.575768+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "primary-records",
+      "key": "backup-records/snapshots/20261204T094359361111Z/records/REC-ABEF7C69.json -> records/REC-ABEF7C69.json",
+      "timestamp": "2026-12-04T09:43:59.575768+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "primary-records",
+      "key": "backup-records/snapshots/20261204T094359361111Z/records/REC-AD2AFAE1.json -> records/REC-AD2AFAE1.json",
+      "timestamp": "2026-12-04T09:43:59.586243+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "primary-records",
+      "key": "backup-records/snapshots/20261204T094359361111Z/records/REC-BEBDA557.json -> records/REC-BEBDA557.json",
+      "timestamp": "2026-12-04T09:43:59.591862+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "primary-records",
+      "key": "backup-records/snapshots/20261204T094359361111Z/records/REC-BF5250EC.json -> records/REC-BF5250EC.json",
+      "timestamp": "2026-12-04T09:43:59.597203+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "primary-records",
+      "key": "backup-records/snapshots/20261204T094359361111Z/records/REC-C37CE2CB.json -> records/REC-C37CE2CB.json",
+      "timestamp": "2026-12-04T09:43:59.600911+00:00"
+    },
+    {
+      "operation": "CopyObject",
+      "bucket": "primary-records",
+      "key": "backup-records/snapshots/20261204T094359361111Z/records/REC-C7E7DEFC.json -> records/REC-C7E7DEFC.json",
+      "timestamp": "2026-12-04T09:43:59.600911+00:00"
+    }
+  ]
+}

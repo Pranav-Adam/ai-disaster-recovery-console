@@ -1,0 +1,30 @@
+{
+  "endpoint": "http://localhost:4566",
+  "buckets": {
+    "backup-records": [
+      "snapshots/20261204T094359361111Z/manifest.json",
+      "snapshots/20261204T094359361111Z/records/REC-209F8FBA.json",
+      "snapshots/20261204T094359361111Z/records/REC-54B0D336.json",
+      "snapshots/20261204T094359361111Z/records/REC-6A5D62D2.json",
+      "snapshots/20261204T094359361111Z/records/REC-897FBB6A.json",
+      "snapshots/20261204T094359361111Z/records/REC-ABEF7C69.json",
+      "snapshots/20261204T094359361111Z/records/REC-AD2AFAE1.json",
+      "snapshots/20261204T094359361111Z/records/REC-BEBDA557.json",
+      "snapshots/20261204T094359361111Z/records/REC-BF5250EC.json",
+      "snapshots/20261204T094359361111Z/records/REC-C37CE2CB.json",
+      "snapshots/20261204T094359361111Z/records/REC-C7E7DEFC.json"
+    ],
+    "primary-records": [
+      "records/REC-209F8FBA.json",
+      "records/REC-54B0D336.json",
+      "records/REC-6A5D62D2.json",
+      "records/REC-897FBB6A.json",
+      "records/REC-ABEF7C69.json",
+      "records/REC-AD2AFAE1.json",
+      "records/REC-BEBDA557.json",
+      "records/REC-BF5250EC.json",
+      "records/REC-C37CE2CB.json",
+      "records/REC-C7E7DEFC.json"
+    ]
+  }
+}

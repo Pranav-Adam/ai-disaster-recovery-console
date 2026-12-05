@@ -1,0 +1,25 @@
+{
+  "state": "HEALTHY",
+  "last_backup_time": "2026-12-04T09:43:59.361111+00:00",
+  "latest_snapshot": "snapshots/20261204T094359361111Z",
+  "primary_record_count": 10,
+  "backup_record_count": 10,
+  "unbacked_up_count": 0,
+  "last_recovery_report": {
+    "recovery_time_seconds": 0.0651,
+    "records_restored": 10,
+    "records_lost": {
+      "count": 5,
+      "ids": [
+        "REC-799A4A7A",
+        "REC-3F2E845B",
+        "REC-ABC72FCA",
+        "REC-5EA6899C",
+        "REC-FAC9C926"
+      ]
+    },
+    "snapshot": "snapshots/20261204T094359361111Z",
+    "snapshot_time": "2026-12-04T09:43:59.361111+00:00",
+    "restored_at": "2026-12-04T09:43:59.614029+00:00"
+  }
+}
