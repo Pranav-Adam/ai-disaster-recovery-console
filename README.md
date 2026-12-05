@@ -293,7 +293,7 @@ The following four screenshots provide additional evidence of the local cloud in
 
 ### Screenshot 4 — Floci Docker Container Running
 
-![Healthy Floci Docker container running on port 4566](screenshots/04.PNG)
+![Healthy Floci Docker container running on port 4566](screenshots/f1.PNG)
 
 The PowerShell output of `docker ps` confirms that the `floci-s3-emulator` container is running and healthy. The container uses the `floci/floci:latest` image and maps host port `4566` to container port `4566`. This is the local S3-compatible endpoint used by the FastAPI backend.
 
@@ -309,7 +309,7 @@ This verifies that the local emulator is running without requiring a real AWS ac
 
 ### Screenshot 5 — Primary and Backup S3 Buckets in Floci
 
-![Floci Storage Cloud Explorer displaying both S3 buckets](screenshots/05.PNG)
+![Floci Storage Cloud Explorer displaying both S3 buckets](screenshots/f2.PNG)
 
 The Floci Cloud Explorer Storage page shows two AWS-emulated S3 bucket resources. The green Connected indicator confirms that the web console is connected to the emulator at `http://host.docker.internal:4566`. Both buckets are in the emulated `us-east-1` region.
 
@@ -322,7 +322,7 @@ This demonstrates the separation of primary and backup storage required by the d
 
 ### Screenshot 6 — Primary S3 Bucket JSON Objects
 
-![Ten JSON record objects in the primary-records bucket](screenshots/06.PNG)
+![Ten JSON record objects in the primary-records bucket](screenshots/f3.PNG)
 
 The `primary-records` bucket is open at the `records/` prefix. The object browser reports **0 folders and 10 objects**. Each visible object is a JSON file with a unique record ID, size and last-modified timestamp.
 
@@ -339,7 +339,7 @@ This provides direct evidence that generated records exist as objects in local S
 
 ### Screenshot 7 — Timestamped Backup Snapshots
 
-![Two timestamped snapshot folders in the backup-records bucket](screenshots/07.PNG)
+![Two timestamped snapshot folders in the backup-records bucket](screenshots/f4.PNG)
 
 The `backup-records` bucket is open at the `snapshots/` prefix. Floci displays two timestamped snapshot folders:
 
